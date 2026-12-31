@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redirigiendo...</title>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px">
+<p id="m">Abriendo...</p>
+<script>
+const codigo = new URLSearchParams(location.search).get('c');
+const m = document.getElementById('m');
+fetch('links.json?t=' + Date.now(), {cache: 'no-store'})
+  .then(r => r.json())
+  .then(links => {
+    const destino = Object.hasOwn(links, codigo) ? links[codigo] : '';
+    if (/^https?:\/\//i.test(destino)) location.replace(destino);
+    else m.textContent = 'Este código todavía no tiene un link.';
+  })
+  .catch(() => m.textContent = 'No se pudo abrir. Inténtalo otra vez.');
+</script>
+</body>
+</html>
